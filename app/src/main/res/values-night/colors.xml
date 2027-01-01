@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="notepad_accent">#60CDFF</color>
+    <color name="notepad_accent_subtle">#1E3A4C</color>
+    <color name="notepad_chrome_bg">#202020</color>
+    <color name="notepad_menubar_bg">#2B2B2B</color>
+    <color name="notepad_editor_bg">#272727</color>
+    <color name="notepad_tab_active_bg">#2B2B2B</color>
+    <color name="notepad_tab_inactive_bg">#00000000</color>
+    <color name="notepad_divider">#3B3B3B</color>
+    <color name="notepad_input_bg">#1F1F1F</color>
+    <color name="notepad_input_border">#484848</color>
+    <color name="notepad_text_primary">#F3F3F3</color>
+    <color name="notepad_text_secondary">#B5B5B5</color>
+    <color name="notepad_text_hint">#808080</color>
+    <color name="notepad_ripple">#22FFFFFF</color>
+    <color name="notepad_find_bar_bg">#2D2D2D</color>
+    <color name="notepad_match_bg">#5B4A14</color>
+    <color name="notepad_match_active_bg">#9B7A00</color>
+    <color name="notepad_dirty_dot">#60CDFF</color>
+    <color name="notepad_icon_tint">#E5E5E5</color>
+    <color name="notepad_status_bar_system">#202020</color>
+    <color name="notepad_nav_bar_system">#202020</color>
+</resources>

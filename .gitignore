@@ -1,0 +1,33 @@
+# Build outputs & caches
+.gradle/
+.kotlin/
+build/
+app/build/
+dist/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.idsig
+
+# Local & IDE files
+local.properties
+.idea/
+*.iml
+.DS_Store
+
+# Signing credentials (never commit)
+*.jks
+*.keystore
+keystore.properties
+
+# Cloudflare local state & instance config (use wrangler.toml.example as template)
+.wrangler/
+cloudflare-worker/.wrangler/
+cloudflare-worker/wrangler.toml
+
+# Keystore backups
+*.bak
+*.jks.*
+*.keystore.*
+keystore.properties.bak

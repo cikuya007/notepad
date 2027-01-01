@@ -1,0 +1,12 @@
+name = "notepad"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[assets]
+directory = "./icon"
+binding = "ASSETS"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "notepad-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"

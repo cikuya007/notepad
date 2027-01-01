@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Notepad" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/notepad_accent</item>
+        <item name="colorPrimaryDark">@color/notepad_status_bar_system</item>
+        <item name="colorAccent">@color/notepad_accent</item>
+        <item name="android:windowBackground">@color/notepad_editor_bg</item>
+        <item name="android:statusBarColor">@color/notepad_status_bar_system</item>
+        <item name="android:navigationBarColor">@color/notepad_nav_bar_system</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+</resources>

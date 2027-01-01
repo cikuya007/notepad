@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/action_word_wrap"
+        android:checkable="true"
+        android:title="@string/action_word_wrap" />
+    <item
+        android:id="@+id/action_status_bar"
+        android:checkable="true"
+        android:title="@string/action_status_bar" />
+    <item android:id="@+id/action_zoom_in" android:title="@string/action_zoom_in" />
+    <item android:id="@+id/action_zoom_out" android:title="@string/action_zoom_out" />
+    <item android:id="@+id/action_zoom_reset" android:title="@string/action_zoom_reset" />
+    <item android:id="@+id/action_font" android:title="@string/action_font" />
+    <item android:id="@+id/action_theme" android:title="@string/action_theme" />
+</menu>

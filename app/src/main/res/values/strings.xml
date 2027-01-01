@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Notepad</string>
+
+    <!-- Menu bar -->
+    <string name="menu_file">File</string>
+    <string name="menu_edit">Edit</string>
+    <string name="menu_view">View</string>
+
+    <!-- File menu -->
+    <string name="action_new_tab">New tab</string>
+    <string name="action_open">Open…</string>
+    <string name="action_recent">Recent files</string>
+    <string name="action_save">Save</string>
+    <string name="action_save_as">Save as…</string>
+    <string name="action_share">Share…</string>
+    <string name="action_close_tab">Close tab</string>
+    <string name="action_rename_tab">Rename tab…</string>
+    <string name="action_exit">Exit</string>
+    <string name="rename_tab_title">Rename tab</string>
+    <string name="rename_tab_hint">Enter tab title</string>
+    <string name="rename_tab_auto">Auto (first line)</string>
+    <string name="action_cloud_sync">Cloud sync…</string>
+    <string name="action_cloud_load">Load from cloud…</string>
+
+    <!-- Cloudflare Sync -->
+    <string name="cloud_sync_title">Cloudflare sync</string>
+    <string name="cloud_worker_url_hint">https://notepad.yourname.workers.dev</string>
+    <string name="cloud_worker_url_label">Worker URL</string>
+    <string name="cloud_key_label">Sync Key</string>
+    <string name="cloud_key_hint">Enter your secret Bearer key</string>
+    <string name="cloud_auto_sync">Auto-save to cloud after typing</string>
+    <string name="cloud_show_key">Show</string>
+    <string name="cloud_hide_key">Hide</string>
+    <string name="cloud_connect">Test &amp; connect</string>
+    <string name="cloud_disconnect">Disconnect</string>
+    <string name="cloud_connected">Connected to Cloudflare sync.</string>
+    <string name="cloud_disconnected">Disconnected. Local notes kept safe.</string>
+    <string name="cloud_not_configured">Set up Cloud Sync first (File → Cloud sync…).</string>
+    <string name="cloud_loading">Loading notes from cloud…</string>
+    <string name="cloud_empty">No notes stored in cloud yet.</string>
+    <string name="cloud_load_title">Load from cloud</string>
+    <string name="cloud_syncing">Syncing…</string>
+    <string name="cloud_synced">Synced</string>
+    <string name="cloud_local">Local</string>
+    <string name="cloud_offline">Sync error</string>
+    <string name="cloud_auth_error">Key invalid</string>
+    <string name="cloud_auth_expired_msg">Sync Key rejected (401). Enter your new key or disconnect.</string>
+    <string name="cloud_conflict_title">Sync conflict</string>
+    <string name="cloud_conflict_msg">\"%1$s\" was changed on another device. Which version do you want to keep?</string>
+    <string name="cloud_use_remote">Use cloud</string>
+    <string name="cloud_keep_local">Keep local</string>
+    <string name="cloud_keep_both">Keep both</string>
+    <string name="cloud_delete_title">Delete from cloud?</string>
+    <string name="cloud_delete_msg">Remove \"%1$s\" from Cloudflare storage? Your local tab will stay open.</string>
+    <string name="cloud_delete_btn">Delete</string>
+    <string name="cloud_saved_toast">Synced \"%1$s\" to cloud</string>
+    <string name="cloud_loaded_toast">Loaded \"%1$s\"</string>
+    <string name="cloud_deleted_toast">Deleted \"%1$s\" from cloud</string>
+    <string name="cloud_testing">Testing connection…</string>
+    <string name="cloud_fields_required">Please enter both Worker URL and Sync Key.</string>
+
+    <!-- Edit menu -->
+    <string name="action_undo">Undo</string>
+    <string name="action_redo">Redo</string>
+    <string name="action_cut">Cut</string>
+    <string name="action_copy">Copy</string>
+    <string name="action_paste">Paste</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_find">Find…</string>
+    <string name="action_find_next">Find next</string>
+    <string name="action_replace">Replace…</string>
+    <string name="action_goto">Go to line…</string>
+    <string name="action_select_all">Select all</string>
+    <string name="action_time_date">Time/Date</string>
+
+    <!-- View menu -->
+    <string name="action_word_wrap">Word wrap</string>
+    <string name="action_status_bar">Status bar</string>
+    <string name="action_zoom_in">Zoom in (+10%)</string>
+    <string name="action_zoom_out">Zoom out (-10%)</string>
+    <string name="action_zoom_reset">Restore default zoom (100%)</string>
+    <string name="action_font">Font…</string>
+    <string name="action_theme">Theme…</string>
+
+    <!-- Find / Replace -->
+    <string name="find_hint">Find</string>
+    <string name="replace_hint">Replace</string>
+    <string name="match_case_short">Aa</string>
+    <string name="btn_replace">Replace</string>
+    <string name="btn_replace_all">All</string>
+    <string name="no_results">No results</string>
+
+    <!-- Dialogs -->
+    <string name="save_changes_title">Notepad</string>
+    <string name="save_changes_message">Do you want to save changes to %1$s?</string>
+    <string name="btn_save">Save</string>
+    <string name="btn_dont_save">Don\'t save</string>
+    <string name="btn_cancel">Cancel</string>
+    <string name="btn_ok">OK</string>
+    <string name="btn_apply">Apply</string>
+    <string name="btn_clear">Clear</string>
+    <string name="goto_title">Go to line</string>
+    <string name="goto_hint">Line number (1 - %1$d)</string>
+    <string name="goto_invalid">The line number is beyond the total number of lines (%1$d).</string>
+    <string name="font_title">Font</string>
+    <string name="theme_title">App theme</string>
+    <string name="encoding_title">File encoding</string>
+    <string name="line_ending_title">Line endings</string>
+    <string name="recent_empty">No recent files yet.</string>
+    <string name="editor_hint">Start typing…</string>
+    <string name="cd_new_tab">New tab</string>
+    <string name="cd_close_tab">Close tab</string>
+    <string name="cd_toggle_replace">Toggle replace</string>
+    <string name="cd_prev_match">Previous match</string>
+    <string name="cd_next_match">Next match</string>
+    <string name="cd_close_find">Close find bar</string>
+    <string name="cd_match_case">Match case</string>
+    <string name="cd_more_options">More</string>
+    <string name="status_ln_col">Ln %1$d, Col %2$d</string>
+    <string name="status_chars">%1$d chars</string>
+    <string name="status_zoom">%1$d%%</string>
+    <string name="replaced_count">Replaced %1$d occurrence(s).</string>
+    <string name="cannot_open_file">Cannot open file: %1$s</string>
+    <string name="cannot_save_file">Cannot save file: %1$s</string>
+    <string name="saved_toast">Saved %1$s</string>
+    <string name="popup_copy_line">Copy line</string>
+    <string name="popup_copy_all">Copy all</string>
+    <string name="copied_toast">Copied to clipboard</string>
+</resources>

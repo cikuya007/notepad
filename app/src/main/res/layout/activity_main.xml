@@ -1,0 +1,391 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/notepad_chrome_bg"
+    android:orientation="vertical">
+
+    <!-- Windows 11-style Tab Bar -->
+    <LinearLayout
+        android:id="@+id/tabBar"
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:background="@color/notepad_chrome_bg"
+        android:gravity="bottom"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="6dp">
+
+        <HorizontalScrollView
+            android:id="@+id/tabScrollView"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fadingEdgeLength="16dp"
+            android:requiresFadingEdge="horizontal"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/tabContainer"
+                android:layout_width="wrap_content"
+                android:layout_height="34dp"
+                android:gravity="bottom"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <ImageButton
+            android:id="@+id/btnNewTab"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/bg_menu_button"
+            android:contentDescription="@string/cd_new_tab"
+            android:padding="6dp"
+            android:scaleType="centerInside"
+            android:src="@drawable/ic_add" />
+    </LinearLayout>
+
+    <!-- Classic Menu Bar: File | Edit | View -->
+    <LinearLayout
+        android:id="@+id/menuBar"
+        android:layout_width="match_parent"
+        android:layout_height="38dp"
+        android:background="@color/notepad_menubar_bg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="6dp"
+        android:paddingEnd="8dp">
+
+        <TextView
+            android:id="@+id/menuFile"
+            style="@style/NotepadMenuButton"
+            android:text="@string/menu_file" />
+
+        <TextView
+            android:id="@+id/menuEdit"
+            style="@style/NotepadMenuButton"
+            android:text="@string/menu_edit" />
+
+        <TextView
+            android:id="@+id/menuView"
+            style="@style/NotepadMenuButton"
+            android:text="@string/menu_view" />
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <!-- Subtle quick actions mirroring modern Notepad toolbar -->
+        <TextView
+            android:id="@+id/btnQuickUndo"
+            style="@style/NotepadMenuButton"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:text="↶"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/btnQuickRedo"
+            style="@style/NotepadMenuButton"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:text="↷"
+            android:textSize="16sp" />
+
+        <TextView
+            android:id="@+id/btnQuickSave"
+            style="@style/NotepadMenuButton"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:text="@string/btn_save"
+            android:textColor="@color/notepad_accent"
+            android:textSize="12.5sp" />
+    </LinearLayout>
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/notepad_divider" />
+
+    <!-- Collapsible Find & Replace Bar (Windows 11 Notepad style) -->
+    <LinearLayout
+        android:id="@+id/findReplaceBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/notepad_find_bar_bg"
+        android:orientation="vertical"
+        android:paddingStart="8dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="6dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton
+                android:id="@+id/btnToggleReplace"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:background="@drawable/bg_menu_button"
+                android:contentDescription="@string/cd_toggle_replace"
+                android:padding="5dp"
+                android:src="@drawable/ic_chevron_down" />
+
+            <EditText
+                android:id="@+id/etFind"
+                android:layout_width="0dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_find_input"
+                android:hint="@string/find_hint"
+                android:imeOptions="actionSearch"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:singleLine="true"
+                android:textColor="@color/notepad_text_primary"
+                android:textColorHint="@color/notepad_text_hint"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/tvMatchCount"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="4dp"
+                android:minWidth="38dp"
+                android:textAlignment="center"
+                android:textColor="@color/notepad_text_secondary"
+                android:textSize="11.5sp" />
+
+            <ToggleButton
+                android:id="@+id/btnMatchCase"
+                android:layout_width="32dp"
+                android:layout_height="30dp"
+                android:background="@drawable/bg_toggle_chip"
+                android:contentDescription="@string/cd_match_case"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp"
+                android:textAllCaps="false"
+                android:textColor="@color/notepad_text_primary"
+                android:textOff="@string/match_case_short"
+                android:textOn="@string/match_case_short"
+                android:textSize="12sp" />
+
+            <ImageButton
+                android:id="@+id/btnFindPrev"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:layout_marginStart="2dp"
+                android:background="@drawable/bg_menu_button"
+                android:contentDescription="@string/cd_prev_match"
+                android:padding="5dp"
+                android:src="@drawable/ic_arrow_up" />
+
+            <ImageButton
+                android:id="@+id/btnFindNext"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:background="@drawable/bg_menu_button"
+                android:contentDescription="@string/cd_next_match"
+                android:padding="5dp"
+                android:src="@drawable/ic_arrow_down" />
+
+            <ImageButton
+                android:id="@+id/btnCloseFind"
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:background="@drawable/bg_menu_button"
+                android:contentDescription="@string/cd_close_find"
+                android:padding="6dp"
+                android:src="@drawable/ic_close" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/replaceRow"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:layout_marginTop="4dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <View
+                android:layout_width="34dp"
+                android:layout_height="1dp" />
+
+            <EditText
+                android:id="@+id/etReplace"
+                android:layout_width="0dp"
+                android:layout_height="32dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_find_input"
+                android:hint="@string/replace_hint"
+                android:imeOptions="actionDone"
+                android:importantForAutofill="no"
+                android:inputType="text"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:singleLine="true"
+                android:textColor="@color/notepad_text_primary"
+                android:textColorHint="@color/notepad_text_hint"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/btnReplaceOne"
+                style="@style/NotepadMenuButton"
+                android:layout_height="30dp"
+                android:layout_marginStart="6dp"
+                android:background="@drawable/bg_find_input"
+                android:text="@string/btn_replace"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/btnReplaceAll"
+                style="@style/NotepadMenuButton"
+                android:layout_height="30dp"
+                android:layout_marginStart="4dp"
+                android:background="@drawable/bg_find_input"
+                android:text="@string/btn_replace_all"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="6dp"
+            android:background="@color/notepad_divider" />
+    </LinearLayout>
+
+    <!-- Main Editor Canvas (supports Word Wrap ON and horizontal scroll when OFF) -->
+    <FrameLayout
+        android:id="@+id/editorFrame"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@color/notepad_editor_bg">
+
+        <HorizontalScrollView
+            android:id="@+id/editorHorizontalScroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:fillViewport="true"
+            android:scrollbars="horizontal">
+
+            <ScrollView
+                android:id="@+id/editorVerticalScroll"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:fillViewport="true"
+                android:scrollbars="vertical">
+
+                <com.cikuya.notepad.ui.NotepadEditText
+                    android:id="@+id/editor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@null"
+                    android:fontFamily="monospace"
+                    android:gravity="top|start"
+                    android:hint="@string/editor_hint"
+                    android:imeOptions="flagNoExtractUi"
+                    android:importantForAutofill="no"
+                    android:inputType="textMultiLine|textNoSuggestions"
+                    android:lineSpacingMultiplier="1.22"
+                    android:minHeight="400dp"
+                    android:paddingStart="12dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="12dp"
+                    android:paddingBottom="28dp"
+                    android:saveEnabled="false"
+                    android:scrollbars="none"
+                    android:textColor="@color/notepad_text_primary"
+                    android:textColorHint="@color/notepad_text_hint"
+                    android:textCursorDrawable="@null"
+                    android:textSize="15sp" />
+            </ScrollView>
+        </HorizontalScrollView>
+    </FrameLayout>
+
+    <!-- Bottom Status Bar -->
+    <View
+        android:id="@+id/statusBarDivider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:background="@color/notepad_divider" />
+
+    <HorizontalScrollView
+        android:id="@+id/statusBarScroll"
+        android:layout_width="match_parent"
+        android:layout_height="28dp"
+        android:background="@color/notepad_chrome_bg"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/statusBar"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp">
+
+            <TextView
+                android:id="@+id/statusLnCol"
+                style="@style/NotepadStatusItem"
+                android:text="Ln 1, Col 1" />
+
+            <View style="@style/NotepadStatusDivider" />
+
+            <TextView
+                android:id="@+id/statusChars"
+                style="@style/NotepadStatusItem"
+                android:text="0 chars" />
+
+            <View
+                android:layout_width="0dp"
+                android:layout_height="1dp"
+                android:layout_weight="1" />
+
+            <View style="@style/NotepadStatusDivider" />
+
+            <TextView
+                android:id="@+id/statusZoom"
+                style="@style/NotepadStatusItem"
+                android:text="100%" />
+
+            <View style="@style/NotepadStatusDivider" />
+
+            <TextView
+                android:id="@+id/statusLineEnding"
+                style="@style/NotepadStatusItem"
+                android:text="CRLF" />
+
+            <View style="@style/NotepadStatusDivider" />
+
+            <TextView
+                android:id="@+id/statusEncoding"
+                style="@style/NotepadStatusItem"
+                android:text="UTF-8" />
+
+            <View style="@style/NotepadStatusDivider" />
+
+            <TextView
+                android:id="@+id/statusSync"
+                style="@style/NotepadStatusItem"
+                android:text="@string/cloud_local" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+</LinearLayout>
